@@ -304,58 +304,178 @@
     .route-fixed { font-size: 12px; color: var(--ink-muted); flex-shrink: 0; padding-right: 4px; }
     select.route-select { width: auto; flex-shrink: 0; padding: 3px 6px; font-size: 12px; }
     .route-list .hint { margin-top: 0; }
+    /* ---- v1.6: filing panel ---- */
+    body { padding: 12px; }
+    .email-context .count { font-weight: 600; }
+    .email-context ul { margin: 6px 0 0 0; padding-left: 16px; color: var(--ink-muted); font-size: 12px; }
+    .email-context ul li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pin-tip {
+      display: flex; gap: 6px; align-items: flex-start;
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      font-size: 11px; color: var(--ink-muted);
+    }
+    .pin-tip span { flex: 1; }
+    .pin-tip button { border: none; background: none; color: var(--ink-muted); cursor: pointer; font-size: 13px; padding: 0 2px; }
+
+    .search { margin-bottom: 10px; }
+    .section { margin-bottom: 12px; }
+    .section h2 { display: flex; align-items: baseline; justify-content: space-between; }
+    .section h2 .count { font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .tree {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-y: auto;
+      background: var(--surface);
+    }
+    .tree.tall { max-height: 42vh; }
+    .tree.short { max-height: 30vh; }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 30px;
+      padding: 0 4px 0 calc(4px + var(--depth, 0) * 16px);
+      border-bottom: 1px solid #EEF0F3;
+    }
+    .tree-row:last-child { border-bottom: none; }
+    .tree-row:hover { background: var(--surface-muted); }
+    .tree-row .caret {
+      flex-shrink: 0; width: 20px; height: 24px; border: none; background: none;
+      color: var(--ink-muted); cursor: pointer; font-size: 10px; padding: 0;
+    }
+    .tree-row .caret.blank { cursor: default; }
+    .tree-row .name {
+      flex: 1; min-width: 0; text-align: left; border: none; background: none;
+      font-family: inherit; font-size: 13px; color: var(--ink);
+      padding: 6px 4px; cursor: pointer;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tree-row .name:disabled { color: var(--ink-muted); cursor: default; }
+    .tree-row .name .site-label { color: var(--ink-muted); }
+    .tree-row .name .note { color: var(--ink-muted); font-size: 11px; margin-left: 4px; }
+    .tree-row.folder .name { color: var(--ink-muted); }
+    .tree-row.selected { background: #E6ECF7; }
+    .tree-row.selected .name { font-weight: 600; color: var(--primary); }
+    .tree-row.drop-over { background: #FFF4DC; outline: 2px dashed var(--star); outline-offset: -2px; }
+    .tree-row .icon { width: 16px; flex-shrink: 0; text-align: center; color: var(--ink-muted); font-size: 12px; }
+    .tree-row button.star.small { flex-shrink: 0; }
+    .tree-row button.fav-remove {
+      flex-shrink: 0; border: none; background: none; color: var(--ink-muted);
+      width: 24px; font-size: 15px; cursor: pointer;
+    }
+    .tree-row button.fav-remove:hover { color: var(--error); }
+    .tree-msg { padding: 8px 10px; color: var(--ink-muted); font-size: 12px; }
+
+    .filing {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      background: var(--surface-muted);
+      margin-bottom: 10px;
+    }
+    .target {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+      padding: 6px 8px; margin-bottom: 8px;
+    }
+    .target .where { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .target .where .how { font-weight: 400; color: var(--ink-muted); }
+    .target button.clear { border: none; background: none; color: var(--ink-muted); cursor: pointer; font-size: 15px; padding: 0 2px; }
+    .target-empty { color: var(--ink-muted); font-size: 12px; margin-bottom: 8px; }
+    .filing .route-list { background: var(--surface); margin-bottom: 8px; }
+    .rules { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; line-height: 1.45; }
+
+    .drop-confirm {
+      border: 1px solid var(--star); background: #FFF8EA; border-radius: 6px;
+      padding: 10px; margin-bottom: 10px;
+    }
+    .drop-confirm .q { font-weight: 600; margin-bottom: 6px; }
+    .drop-confirm ul { margin: 0 0 8px 0; padding-left: 16px; font-size: 12px; color: var(--ink-muted); }
+    .drop-confirm ul li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .drop-confirm .warn { font-size: 12px; color: var(--error); margin-bottom: 8px; }
+    .drop-confirm .buttons { display: flex; gap: 8px; }
+    .drop-confirm .buttons button { flex: 1; }
+    button.secondary {
+      padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 6px; font-family: inherit;
+    }
+
+    .results { list-style: none; margin: 8px 0 0 0; padding: 0; font-size: 12px; }
+    .results li { display: flex; gap: 6px; padding: 4px 0; border-bottom: 1px solid #EEF0F3; }
+    .results li .mark { flex-shrink: 0; width: 14px; text-align: center; }
+    .results li .text { flex: 1; min-width: 0; }
+    .results li .subj { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .results li .detail { color: var(--ink-muted); }
+    .results li.saved .mark { color: var(--success); }
+    .results li.duplicate .mark { color: var(--ink-muted); }
+    .results li.failed .mark, .results li.failed .detail { color: var(--error); }
+    .results li.waiting .mark { color: var(--ink-muted); }
+
   </style>
 </head>
 <body>
   <h1>Correspondence Archive</h1>
 
-  <div class="email-context">
-    <div class="subject" id="emailSubject">Loading email...</div>
+  <div class="email-context" id="context">
+    <div class="subject" id="emailSubject">Loading...</div>
     <div class="sender" id="emailSender"></div>
-  </div>
-
-  <section class="favourites" id="favSection" hidden>
-    <h2>Favourites</h2>
-    <div class="fav-list" id="favList"></div>
-  </section>
-
-  <div class="field" id="siteField">
-    <label for="siteSelect"><span class="step">1</span>Site</label>
-    <div class="row">
-      <select id="siteSelect" disabled><option value="">Signing you in...</option></select>
-      <button type="button" class="star" id="siteStar" aria-pressed="false" disabled
-              title="Add this site to favourites" aria-label="Add this site to favourites">&#9734;</button>
+    <ul id="emailList" hidden></ul>
+    <div class="pin-tip" id="pinTip" hidden>
+      <span>📌 Pin this panel (pin icon at the top) to keep it open while you move between emails. Then select emails and drag them onto a matter below.</span>
+      <button type="button" id="pinTipClose" title="Hide this tip" aria-label="Hide this tip">&times;</button>
     </div>
   </div>
 
-  <div class="field disabled" id="matterField">
-    <label for="matterFilter"><span class="step">2</span>Matter</label>
-    <input id="matterFilter" type="text" placeholder="Choose a site first" autocomplete="off" disabled />
-    <div id="matterList" class="folder-list" role="listbox" aria-label="Matters"></div>
-    <div id="selectedMatterDisplay"></div>
+  <div class="drop-confirm" id="dropConfirm" hidden></div>
+
+  <section class="filing" id="filing">
+    <div id="targetBox"></div>
+    <div id="routeArea"></div>
+    <button id="saveBtn" class="primary" disabled>Signing you in...</button>
+    <div id="status" class="status" role="status"></div>
+    <ul class="results" id="results" hidden></ul>
+  </section>
+
+  <div class="search">
+    <input id="search" type="text" placeholder="Search matters in all your sites..." autocomplete="off" disabled />
   </div>
 
-  <div class="field disabled" id="routeField">
-    <label><span class="step">3</span>Where the files go</label>
-    <div id="routeList" class="route-list"><div class="hint">Choose a matter first.</div></div>
-  </div>
+  <section class="section" id="searchSection" hidden>
+    <h2>Search results</h2>
+    <div class="tree tall" id="searchTree"></div>
+  </section>
 
-  <button id="saveBtn" class="primary" disabled>Choose a site to continue</button>
-  <div id="status" class="status" role="status"></div>
+  <div id="browse">
+    <section class="section" id="favSection" hidden>
+      <h2>Favourites <span class="count" id="favCount"></span></h2>
+      <div class="tree short" id="favTree"></div>
+    </section>
+
+    <section class="section" id="recentSection" hidden>
+      <h2>Recent matters</h2>
+      <div class="tree short" id="recentTree"></div>
+    </section>
+
+    <section class="section">
+      <h2>Sites</h2>
+      <div class="tree tall" id="siteTree"><div class="tree-msg">Signing you in...</div></div>
+    </section>
+  </div>
 
   <details>
     <summary>Advanced</summary>
-    <label for="msgIdInput">Message ID (for troubleshooting)</label>
-    <input id="msgIdInput" type="text" />
     <button type="button" class="link-btn" id="refreshAccessBtn">Refresh my site access</button>
     <div class="hint" id="signedInAs"></div>
+    <div class="hint" id="versionInfo"></div>
   </details>
 
   <script src="lib/msal-browser-5.25.1.min.js"></script>
+
   <script>
     // ==================================================================
     // 1. SIGN-IN -- from the app registration in Microsoft Entra
-    //    (docs/option-c-graph.md, part A). These are identifiers, not secrets.
+    //    (README.md, step 3). These are identifiers, not secrets.
     // ==================================================================
     const CLIENT_ID = "a7a574f9-fd20-4efa-8407-5f23ee689391";
     const TENANT_ID = "a42b9ac4-7fa2-41d8-9839-d24966a8f0d0";
@@ -363,12 +483,12 @@
     // ==================================================================
     // 2. SITES -- the fixed list. Each person only sees the sites they can
     //    open in SharePoint (SharePoint decides, not this list).
-    //    name    : what lawyers see in the dropdown
+    //    name    : what lawyers see
     //    siteUrl : full site address, no trailing slash
     //    library : the document library holding the matter folders. Either
     //              its display name (e.g. "Matters Document Library") or
     //              its web address name (e.g. "Client Correspondence").
-    //    Every library needs the columns in README.md, "SharePoint setup".
+    //    Every library needs the columns in README.md, step 2.
     // ==================================================================
     const SITES = [
       { name: "Matters",      siteUrl: "https://cookiepot.sharepoint.com/sites/Matters",      library: "Matters Document Library" },
@@ -387,8 +507,8 @@
       { folder: "Correspondence", aliases: ["Correspondence", "Correspondance"] },
       { folder: "Evidence",       aliases: ["Evidence"] },
     ];
-    const EMAIL_FOLDER = "Correspondence";          // the email itself always goes here
-    // Rules that suggest a folder for each attachment (the lawyer can change it before saving):
+    const EMAIL_FOLDER = "Correspondence";          // the email itself goes here (unless dropped on a specific folder)
+    // Rules that suggest a folder for each attachment (the lawyer can change it for a single email):
     const AGREEMENT_EXTENSIONS = ["doc", "docx"];   // Word files -> Agreements
     const EXECUTED_PDF_WORDS = ["executed", "signed", "countersigned", "execution version"]; // PDFs named like this -> Agreements
     const DEFAULT_FOLDER = "Evidence";              // everything else
@@ -396,102 +516,47 @@
     // ==================================================================
     // 4. OTHER SETTINGS
     // ==================================================================
-    const MAX_FAVOURITES = 10;
-    const SITE_ACCESS_CACHE_HOURS = 12;           // how long this computer remembers the site list
-    const FILE_TIME_ZONE = "Australia/Sydney";    // for the date at the start of file names
+    const MAX_FAVOURITES = 30;                     // per lawyer, stored in their own mailbox
+    const MAX_RECENT = 10;                         // recent matters remembered per lawyer, in their own mailbox
+    const MAX_BATCH = 100;                         // emails filed in one go (Outlook allows selecting up to 100)
+    const CONFIRM_DROPS = true;                    // ask "File N emails to ...?" after emails are dropped on a matter
+    const SITE_ACCESS_CACHE_HOURS = 12;            // how long this computer remembers the site list
+    const FILE_TIME_ZONE = "Australia/Sydney";     // for the date at the start of file names
     const GRAPH = "https://graph.microsoft.com/v1.0";
     const SCOPES = ["User.Read", "Mail.Read", "Sites.ReadWrite.All"];
-    const MATTER_LIST_LIMIT = 50;                 // matters shown at once while searching
+    const MATTER_LIST_LIMIT = 50;                  // matters shown at once in a site or in search results
 
-    const LAST_SITE_KEY = "archive.lastSiteUrl";
+    const APP_VERSION = "1.6";
     const SITE_ACCESS_KEY = "archive.siteAccess.v5";
-    const FAVOURITES_KEY = "favourites"; // stored in the user's mailbox (Office roaming settings)
+    const EXPANDED_KEY = "archive.expandedSites";
+    const PIN_TIP_KEY = "archive.pinTipHidden";
+    const FAVOURITES_KEY = "favourites";           // Office roaming settings (the user's mailbox)
+    const RECENT_KEY = "recentMatters";            // Office roaming settings (the user's mailbox)
     const SIMPLE_UPLOAD_MAX = 4 * 1024 * 1024;     // bigger files go through an upload session
     const UPLOAD_CHUNK = 320 * 1024 * 12;          // 3.75 MB, a multiple of 320 KB as Graph requires
 
     let msalApp = null;
     let userEmail = "";
-    let msgPath = "";
     let allowedSites = [];       // [{ ...SITES entry, siteId, driveId }]
     let accessChecked = false;
-    let selectedSite = null;
-    let allMatters = [];         // [{ Name, Path, Id }] for the selected site
-    let selectedMatter = null;
-    let matterLoadToken = 0;
-    const matterCache = {};      // siteUrl -> matters
+    const matterCache = {};      // siteUrl -> [{ Name, Path, Id }]
+    const matterPromises = {};   // siteUrl -> pending load
+    const matterErrors = {};     // siteUrl -> message
     const listIdCache = {};      // driveId -> list id
-    let attachments = null;      // [{ id, name, kind, size, folder }] once loaded; kind: file|item
-    let skippedInline = 0;
     let favourites = [];         // [{ type: "site"|"matter", siteUrl, siteName, matterName?, matterPath? }]
-    let favouritesAvailable = true;
+    let recents = [];            // [{ siteUrl, siteName, matterName, matterPath }]
+    let personalAvailable = true;
+    let expandedSites = new Set();   // siteUrl (lower case)
+    let expandedMatters = new Set(); // "<section>|<matter key>"
+    let target = null;           // { site, matter, folder } -- folder null = automatic folders
+    let selection = [];          // [{ restId, subject, from }]
+    let selectionToken = 0;
+    let singleAttachments = null; // attachments of the one selected email: [{ id, name, kind, size, folder }]
+    let singleSkippedInline = 0;
+    let pendingDrop = null;      // { items, target, notFound, skipped }
+    let busy = false;
+    let searchQuery = "";
 
-    Office.onReady(() => {
-      const item = Office.context.mailbox.item;
-      document.getElementById("emailSubject").textContent = item.subject || "(no subject)";
-      document.getElementById("emailSender").textContent =
-        (item.from && item.from.displayName) ? "From " + item.from.displayName : "";
-      userEmail = (Office.context.mailbox.userProfile.emailAddress || "").trim().toLowerCase();
-
-      try {
-        const autoId = Office.context.mailbox.convertToRestId(item.itemId, Office.MailboxEnums.RestVersion.v2_0);
-        document.getElementById("msgIdInput").value = autoId;
-      } catch (e) {
-        showStatus("error", "Could not read this message's ID. Try reopening the email.");
-      }
-
-      document.getElementById("siteSelect").onchange = () => { onSiteChange().catch(() => {}); };
-      document.getElementById("siteStar").onclick = toggleSiteFavourite;
-      document.getElementById("saveBtn").onclick = saveToSharePoint;
-      document.getElementById("refreshAccessBtn").onclick = refreshAccess;
-      document.getElementById("msgIdInput").onchange = () => { attachments = null; loadAttachments(); };
-      const filter = document.getElementById("matterFilter");
-      filter.oninput = renderMatterList;
-      filter.onfocus = renderMatterList;
-      filter.onclick = renderMatterList;
-      filter.onkeydown = (e) => {
-        if (e.key === "Escape") document.getElementById("matterList").classList.remove("open");
-        if (e.key === "Enter") {
-          const first = document.querySelector("#matterList .folder-option");
-          if (first) first.click();
-        }
-      };
-      document.addEventListener("click", (e) => {
-        if (!document.contains(e.target)) return; // the element was just removed (e.g. "Change")
-        if (!e.target.closest("#matterField")) document.getElementById("matterList").classList.remove("open");
-      });
-
-      loadFavourites();
-      start();
-    });
-
-    async function start() {
-      const select = document.getElementById("siteSelect");
-      if (/^PASTE-/.test(CLIENT_ID) || /^PASTE-/.test(TENANT_ID)) {
-        select.innerHTML = '<option value="">Not set up yet</option>';
-        showStatus("error", "Sign-in isn't set up: CLIENT_ID and TENANT_ID are missing in taskpane.html (docs/option-c-graph.md, part B).");
-        return;
-      }
-      if (!Office.context.requirements.isSetSupported("NestedAppAuth", "1.1")) {
-        select.innerHTML = '<option value="">Outlook update needed</option>';
-        showStatus("error", "This version of Outlook can't sign you in to the add-in. Please update Outlook " +
-          "(Windows: Version 2409 or later; Mac: 16.89 or later), or use Outlook on the web.");
-        return;
-      }
-      try {
-        msalApp = await msal.createNestablePublicClientApplication({
-          auth: { clientId: CLIENT_ID, authority: "https://login.microsoftonline.com/" + TENANT_ID },
-          cache: { cacheLocation: "localStorage" }
-        });
-        await getToken();
-      } catch (err) {
-        select.innerHTML = '<option value="">Couldn\'t sign in</option>';
-        showStatus("error", "Couldn't sign you in: " + friendlyAuthError(err));
-        return;
-      }
-      document.getElementById("signedInAs").textContent = "Signed in as " + userEmail;
-      loadAttachments();
-      loadSiteAccess(false);
-    }
 
     // ================= Sign-in and Microsoft Graph =================
 
@@ -507,9 +572,9 @@
 
     function friendlyAuthError(err) {
       const msg = (err && (err.errorMessage || err.message)) || String(err);
-      if (/AADSTS65001|consent/i.test(msg)) return "the add-in hasn't been approved for your organisation yet. Ask your admin to grant consent (docs/option-c-graph.md, part A5).";
-      if (/AADSTS50011|redirect/i.test(msg)) return "the sign-in address in the app registration doesn't match. Ask your admin to check docs/option-c-graph.md, part A2.";
-      if (/AADSTS53|conditional access|can't get there/i.test(msg)) return "your organisation's sign-in policy blocked it. Ask your admin (docs/option-c-graph.md, part A6).";
+      if (/AADSTS65001|consent/i.test(msg)) return "the add-in hasn't been approved for your organisation yet. Ask your admin to grant consent (README.md, step 3.5).";
+      if (/AADSTS50011|redirect/i.test(msg)) return "the sign-in address in the app registration doesn't match. Ask your admin to check README.md, step 3.2.";
+      if (/AADSTS53|conditional access|can't get there/i.test(msg)) return "your organisation's sign-in policy blocked it. Ask your admin (README.md, step 3.6).";
       if (/user_cancelled|popup_window_error|cancel/i.test(msg)) return "the sign-in window was closed. Reopen the add-in to try again.";
       return msg;
     }
@@ -585,7 +650,7 @@
 
     function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
-    // ================= Site access (SharePoint decides) =================
+    // ================= Site access cache =================
 
     function sitesKey() {
       return SITES.map((s) => s.siteUrl.toLowerCase() + "|" + s.library).sort().join(",");
@@ -621,251 +686,11 @@
       } catch (e) { return ""; }
     }
 
-    async function loadSiteAccess(force) {
-      const select = document.getElementById("siteSelect");
-      select.disabled = true;
-      select.innerHTML = '<option value="">Checking your access...</option>';
-      accessChecked = false;
-      renderFavourites();
-
-      const cached = force ? null : readAccessCache();
-      if (cached) {
-        applySiteAccess(cached.map((c) => Object.assign({}, SITES.find((s) => s.siteUrl === c.siteUrl), c))
-          .filter((s) => s.name), 0);
-        return;
-      }
-
-      let failed = 0;
-      const allowed = [];
-      try {
-        // 1) Which sites can this person open? (403/404 = no access, or the site doesn't exist yet)
-        const siteResults = await graphBatch(SITES.map((s) => sitePath(s.siteUrl) + "?$select=id,webUrl"));
-        const reachable = [];
-        siteResults.forEach((r, i) => {
-          if (r.status === 200 && r.body && r.body.id) reachable.push({ site: SITES[i], siteId: r.body.id });
-          else if (r.status !== 403 && r.status !== 404) failed++;
-        });
-        // 2) Find each site's library by its display name or its web address name
-        const driveResults = await graphBatch(reachable.map((x) => "/sites/" + x.siteId + "/drives?$select=id,name,webUrl"));
-        driveResults.forEach((r, i) => {
-          const x = reachable[i];
-          if (r.status !== 200) { if (r.status !== 403 && r.status !== 404) failed++; return; }
-          const want = x.site.library.trim().toLowerCase();
-          const drives = (r.body && r.body.value) || [];
-          const drive = drives.find((d) => (d.name || "").trim().toLowerCase() === want) ||
-                        drives.find((d) => lastSegment(d.webUrl) === want);
-          if (drive) allowed.push(Object.assign({}, x.site, { siteId: x.siteId, driveId: drive.id }));
-        });
-      } catch (err) {
-        select.innerHTML = '<option value="">Couldn\'t check access</option>';
-        showStatus("error", "Couldn't check which sites you can use: " + err.message);
-        return;
-      }
-      if (failed === 0) writeAccessCache(allowed);
-      applySiteAccess(allowed, failed);
-    }
-
-    function applySiteAccess(sites, failedCount) {
-      allowedSites = sites;
-      accessChecked = true;
-      renderSiteOptions();
-      renderFavourites();
-      checkMatterFavourites();
-
-      if (failedCount > 0) {
-        showStatus("error", "Couldn't check " + failedCount + " site(s), so they're hidden. Try \"Refresh my site access\" under Advanced.");
-      }
-      if (allowedSites.length === 0) {
-        if (!failedCount) showStatus("error", "You don't have access to any of the filing sites. Ask your admin.");
-        return;
-      }
-      const last = readLastSite();
-      if (!selectedSite && allowedSites.some((s) => s.siteUrl === last)) setSite(last).catch(() => {});
-    }
-
-    function refreshAccess() {
-      try { window.localStorage.removeItem(SITE_ACCESS_KEY); } catch (e) { /* ignore */ }
-      Object.keys(matterCache).forEach((k) => delete matterCache[k]);
-      allowedSites = [];
-      document.getElementById("siteSelect").value = "";
-      onSiteChange();
-      hideStatus();
-      if (msalApp) loadSiteAccess(true);
-    }
-
-    // ================= Step 1: site =================
-
-    function renderSiteOptions() {
-      const select = document.getElementById("siteSelect");
-      select.innerHTML = "";
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = allowedSites.length ? "Select a site..." : "No sites available";
-      select.appendChild(placeholder);
-      // Keep the order of the SITES list (it's fixed and meaningful)
-      allowedSites.forEach((s) => {
-        const opt = document.createElement("option");
-        opt.value = s.siteUrl;
-        opt.textContent = s.name;
-        select.appendChild(opt);
-      });
-      select.disabled = allowedSites.length === 0;
-      if (selectedSite) select.value = selectedSite.siteUrl;
-    }
-
-    function setSite(siteUrl) {
-      document.getElementById("siteSelect").value = siteUrl;
-      return onSiteChange();
-    }
-
-    function onSiteChange() {
-      const url = document.getElementById("siteSelect").value;
-      selectedSite = allowedSites.find((s) => s.siteUrl === url) || null;
-      selectedMatter = null;
-      allMatters = [];
-      renderSelectedMatter();
-      renderStars();
-
-      const filter = document.getElementById("matterFilter");
-      const field = document.getElementById("matterField");
-      filter.value = "";
-      document.getElementById("matterList").classList.remove("open");
-
-      if (!selectedSite) {
-        filter.disabled = true;
-        filter.placeholder = "Choose a site first";
-        field.classList.add("disabled");
-        updateSaveButtonState();
-        return Promise.resolve([]);
-      }
-      writeLastSite(selectedSite.siteUrl);
-      field.classList.remove("disabled");
-      updateSaveButtonState();
-      return loadMatters(selectedSite).then((list) => {
-        if (selectedSite && selectedSite.siteUrl === url) {
-          allMatters = list;
-          filter.disabled = false;
-          filter.placeholder = list.length ? "Search matters in " + selectedSite.name + "..." : "No matters you can access here";
-        }
-        return list;
-      }).catch((err) => {
-        if (selectedSite && selectedSite.siteUrl === url) {
-          filter.disabled = false;
-          filter.placeholder = "Couldn't load matters";
-          showStatus("error", "Couldn't load matters: " + err.message);
-        }
-        throw err;
-      });
-    }
-
-    // ================= Step 2: matter =================
-
     function toMatter(item) {
       let path = "";
       try { path = decodeURIComponent(new URL(item.webUrl).pathname); } catch (e) { /* keep empty */ }
       return { Name: item.name, Path: path, Id: item.id };
     }
-
-    // The matter folders at the top of a site's library, as SharePoint lets this person see them.
-    function loadMatters(site) {
-      if (matterCache[site.siteUrl]) return Promise.resolve(matterCache[site.siteUrl]);
-      const token = ++matterLoadToken;
-      if (selectedSite === site) {
-        document.getElementById("matterFilter").disabled = true;
-        document.getElementById("matterFilter").placeholder = "Loading matters...";
-      }
-      const p = graphAll("/drives/" + site.driveId + "/root/children?$select=id,name,folder,webUrl&$top=999")
-        .then((items) => {
-          const list = items
-            .filter((i) => i.folder && i.name !== "Forms" && !i.name.startsWith("_"))
-            .map(toMatter)
-            .sort((a, b) => a.Name.localeCompare(b.Name, undefined, { numeric: true }));
-          matterCache[site.siteUrl] = list;
-          return list;
-        });
-      p.token = token;
-      return p;
-    }
-
-    function renderMatterList() {
-      if (!selectedSite) return;
-      const query = document.getElementById("matterFilter").value.trim().toLowerCase();
-      const listEl = document.getElementById("matterList");
-      const matches = allMatters.filter((m) => m.Name.toLowerCase().includes(query));
-      listEl.innerHTML = "";
-
-      matches.slice(0, MATTER_LIST_LIMIT).forEach((m) => {
-        const opt = document.createElement("div");
-        opt.className = "folder-option";
-        opt.setAttribute("role", "option");
-        opt.textContent = m.Name;
-        opt.onclick = () => selectMatter(m);
-        listEl.appendChild(opt);
-      });
-      if (matches.length > MATTER_LIST_LIMIT) {
-        const more = document.createElement("div");
-        more.className = "folder-empty";
-        more.textContent = "Showing " + MATTER_LIST_LIMIT + " of " + matches.length + " matters. Keep typing to narrow it down.";
-        listEl.appendChild(more);
-      }
-      if (matches.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "folder-empty";
-        empty.textContent = query
-          ? "No matter matches \"" + document.getElementById("matterFilter").value.trim() + "\" in " + selectedSite.name + "."
-          : "No matters you can access in " + selectedSite.name + ".";
-        listEl.appendChild(empty);
-      }
-      listEl.classList.add("open");
-    }
-
-    function selectMatter(matter) {
-      selectedMatter = matter;
-      document.getElementById("matterFilter").value = "";
-      document.getElementById("matterList").classList.remove("open");
-      renderSelectedMatter();
-      updateSaveButtonState();
-    }
-
-    function renderSelectedMatter() {
-      const el = document.getElementById("selectedMatterDisplay");
-      el.innerHTML = "";
-      const routeField = document.getElementById("routeField");
-      if (!selectedMatter) {
-        routeField.classList.add("disabled");
-        renderRoutes();
-        renderStars();
-        return;
-      }
-      routeField.classList.remove("disabled");
-      const box = document.createElement("div");
-      box.className = "selected-folder";
-      const name = document.createElement("span");
-      name.textContent = selectedMatter.Name;
-      const star = document.createElement("button");
-      star.type = "button";
-      star.className = "star small";
-      star.id = "matterStar";
-      star.onclick = toggleMatterFavourite;
-      const change = document.createElement("button");
-      change.type = "button";
-      change.className = "change";
-      change.textContent = "Change";
-      change.onclick = () => {
-        selectedMatter = null;
-        renderSelectedMatter();
-        updateSaveButtonState();
-        document.getElementById("matterFilter").focus();
-      };
-      box.appendChild(name);
-      box.appendChild(star);
-      box.appendChild(change);
-      el.appendChild(box);
-      renderRoutes();
-      renderStars();
-    }
-
-    // ================= Step 3: where the files go =================
 
     function extOf(name) {
       const m = /\.([A-Za-z0-9]+)$/.exec(name || "");
@@ -883,95 +708,7 @@
       return DEFAULT_FOLDER;
     }
 
-    async function loadAttachments() {
-      const msgId = document.getElementById("msgIdInput").value.trim();
-      if (!msgId || !msalApp) return;
-      msgPath = "/me/messages/" + encodeURIComponent(msgId);
-      try {
-        const all = await graphAll(msgPath + "/attachments?$select=id,name,contentType,size,isInline");
-        skippedInline = 0;
-        attachments = [];
-        all.forEach((a) => {
-          const type = a["@odata.type"];
-          if (type === "#microsoft.graph.fileAttachment") {
-            if (a.isInline && /^image\//i.test(a.contentType || "")) { skippedInline++; return; }
-            attachments.push({ id: a.id, name: a.name || "attachment", kind: "file", size: a.size || 0 });
-          } else if (type === "#microsoft.graph.itemAttachment") {
-            attachments.push({ id: a.id, name: (a.name || "attached email").replace(/\.(eml|msg)$/i, "") + ".eml", kind: "item", size: a.size || 0 });
-          } // reference (cloud) attachments are links, not files: nothing to save
-        });
-        attachments.forEach((a) => { a.folder = suggestFolder(a); });
-      } catch (err) {
-        attachments = [];
-        showStatus("error", "Couldn't read this email's attachments: " + err.message);
-      }
-      renderRoutes();
-    }
-
-    function renderRoutes() {
-      const el = document.getElementById("routeList");
-      el.innerHTML = "";
-      if (!selectedMatter) {
-        el.innerHTML = '<div class="hint">Choose a matter first.</div>';
-        return;
-      }
-      el.appendChild(routeRow("✉", "This email (.eml)", null, EMAIL_FOLDER));
-      if (attachments === null) {
-        const wait = document.createElement("div");
-        wait.className = "hint";
-        wait.textContent = "Reading attachments...";
-        el.appendChild(wait);
-        return;
-      }
-      attachments.forEach((a) => el.appendChild(routeRow(a.kind === "item" ? "✉" : "📄", a.name, a, a.folder)));
-      if (skippedInline) {
-        const note = document.createElement("div");
-        note.className = "hint";
-        note.textContent = skippedInline === 1 ? "1 inline image (e.g. a signature logo) skipped." :
-          skippedInline + " inline images (e.g. signature logos) skipped.";
-        el.appendChild(note);
-      }
-    }
-
-    function routeRow(icon, label, att, folder) {
-      const row = document.createElement("div");
-      row.className = "route-row";
-      const name = document.createElement("span");
-      name.className = "route-name";
-      name.title = label;
-      name.textContent = icon + " " + label;
-      row.appendChild(name);
-      if (!att) {
-        const fixed = document.createElement("span");
-        fixed.className = "route-fixed";
-        fixed.textContent = "→ " + folder;
-        row.appendChild(fixed);
-        return row;
-      }
-      const sel = document.createElement("select");
-      sel.className = "route-select";
-      sel.setAttribute("aria-label", "Folder for " + label);
-      MATTER_FOLDERS.forEach((f) => {
-        const o = document.createElement("option");
-        o.value = f.folder;
-        o.textContent = f.folder;
-        sel.appendChild(o);
-      });
-      sel.value = folder;
-      sel.onchange = () => { att.folder = sel.value; };
-      row.appendChild(sel);
-      return row;
-    }
-
-    function updateSaveButtonState() {
-      const btn = document.getElementById("saveBtn");
-      btn.disabled = !(selectedSite && selectedMatter);
-      if (!selectedSite) btn.textContent = "Choose a site to continue";
-      else if (!selectedMatter) btn.textContent = "Choose a matter to continue";
-      else btn.textContent = "Save to " + selectedSite.name + " › " + selectedMatter.Name;
-    }
-
-    // ================= Save (all as the signed-in user) =================
+    // ================= Save helpers =================
 
     function safeName(s) {
       return String(s || "")
@@ -1092,93 +829,652 @@
       return missing;
     }
 
-    async function saveToSharePoint() {
-      const btn = document.getElementById("saveBtn");
-      btn.disabled = true;
-      const site = selectedSite;
-      const matter = selectedMatter;
-      const where = site.name + " › " + matter.Name;
-      showStatus("pending", "Reading the email...");
+    // ================= Start-up =================
 
+    Office.onReady(() => {
+      userEmail = (Office.context.mailbox.userProfile.emailAddress || "").trim().toLowerCase();
+      document.getElementById("versionInfo").textContent = "Version " + APP_VERSION;
+
+      document.getElementById("saveBtn").onclick = saveSelection;
+      document.getElementById("refreshAccessBtn").onclick = refreshAccess;
+      document.getElementById("pinTipClose").onclick = () => {
+        try { window.localStorage.setItem(PIN_TIP_KEY, "1"); } catch (e) { /* storage blocked */ }
+        document.getElementById("pinTip").hidden = true;
+      };
+      const search = document.getElementById("search");
+      search.oninput = () => { searchQuery = search.value.trim(); renderSearch(); };
+      search.onkeydown = (e) => {
+        if (e.key === "Escape") { search.value = ""; searchQuery = ""; renderSearch(); }
+        if (e.key === "Enter") {
+          const first = document.querySelector("#searchTree .tree-row .name:not(:disabled)");
+          if (first) first.click();
+        }
+      };
+
+      try { expandedSites = new Set(JSON.parse(window.localStorage.getItem(EXPANDED_KEY) || "[]")); } catch (e) { /* ignore */ }
+      let tipHidden = false;
+      try { tipHidden = window.localStorage.getItem(PIN_TIP_KEY) === "1"; } catch (e) { /* ignore */ }
+      document.getElementById("pinTip").hidden = tipHidden;
+
+      loadPersonalLists();
+      registerSelectionEvents();
+      registerDragAndDrop();
+      refreshSelection();
+      start();
+    });
+
+    async function start() {
+      if (/^PASTE-/.test(CLIENT_ID) || /^PASTE-/.test(TENANT_ID)) {
+        return setupProblem("Sign-in isn't set up: CLIENT_ID and TENANT_ID are missing in taskpane.html (README.md, step 4).");
+      }
+      if (SITES.some((s) => /YOUR-TENANT/i.test(s.siteUrl))) {
+        return setupProblem("The site list isn't set up: replace YOUR-TENANT in SITES in taskpane.html (README.md, step 4).");
+      }
+      if (!Office.context.requirements.isSetSupported("NestedAppAuth", "1.1")) {
+        return setupProblem("This version of Outlook can't sign you in to the add-in. Please update Outlook " +
+          "(Windows: Version 2409 or later; Mac: 16.89 or later), or use Outlook on the web.");
+      }
       try {
-        if (attachments === null) await loadAttachments();
-        const plan = attachments.map((a) => ({ att: a, folder: a.folder }));
-        const msg = await graph("GET", msgPath +
-          "?$select=subject,from,toRecipients,ccRecipients,receivedDateTime,internetMessageId");
-
-        showStatus("pending", "Checking the matter's folders...");
-        const needed = [EMAIL_FOLDER].concat(plan.map((p) => p.folder))
-          .filter((f, i, arr) => arr.indexOf(f) === i);
-        const folderIds = await matterFolders(site, matter, needed);
-
-        if (msg.internetMessageId && await alreadyFiledInMatter(site, folderIds, matter.Id, msg.internetMessageId)) {
-          showStatus("success", "Already filed - this email is already in " + where + ", so nothing new was added.");
-          return;
-        }
-
-        const prefix = filePrefix(msg.receivedDateTime);
-        const fields = {
-          InternetMessageId: msg.internetMessageId || "",
-          EmailSubject: safeLine(msg.subject).slice(0, 255),
-          EmailFrom: ((msg.from && msg.from.emailAddress && msg.from.emailAddress.address) || "").slice(0, 255),
-          EmailTo: addresses(msg.toRecipients),
-          EmailCc: addresses(msg.ccRecipients)
-        };
-        const missing = new Set();
-        const counts = {};
-
-        showStatus("pending", "Saving the email...");
-        const mime = await (await graph("GET", msgPath + "/$value", null, { raw: true })).blob();
-        const emailName = prefix + " - " + (safeName(msg.subject).slice(0, 100).trim() || "(no subject)") + ".eml";
-        const emailItem = await upload(site, folderIds[EMAIL_FOLDER], emailName, mime);
-        (await tag(site, emailItem.id, fields)).forEach((m) => missing.add(m));
-
-        const failed = [];
-        for (let i = 0; i < plan.length; i++) {
-          const p = plan[i];
-          showStatus("pending", "Saving attachment " + (i + 1) + " of " + plan.length + "...");
-          try {
-            const bytes = await (await graph("GET", msgPath + "/attachments/" + encodeURIComponent(p.att.id) + "/$value",
-              null, { raw: true })).blob();
-            const item = await upload(site, folderIds[p.folder],
-              prefix + " - [" + (i + 1) + "] " + (safeName(p.att.name) || "attachment"), bytes);
-            (await tag(site, item.id, fields)).forEach((m) => missing.add(m));
-            counts[p.folder] = (counts[p.folder] || 0) + 1;
-          } catch (err) {
-            failed.push(p.att.name);
-          }
-        }
-
-        // e.g. "Correspondence: email + 1 attachment · Agreements: 3 · Evidence: 1"
-        const parts = [];
-        const order = [EMAIL_FOLDER].concat(MATTER_FOLDERS.map((f) => f.folder).filter((f) => f !== EMAIL_FOLDER));
-        order.forEach((folder) => {
-          const n = counts[folder] || 0;
-          if (folder === EMAIL_FOLDER) {
-            parts.push(folder + ": email" + (n ? " + " + n + (n === 1 ? " attachment" : " attachments") : ""));
-          } else if (n) {
-            parts.push(folder + ": " + n);
-          }
+        msalApp = await msal.createNestablePublicClientApplication({
+          auth: { clientId: CLIENT_ID, authority: "https://login.microsoftonline.com/" + TENANT_ID },
+          cache: { cacheLocation: "localStorage" }
         });
-        const problems = [];
-        if (failed.length) problems.push("couldn't save " + failed.join(", "));
-        if (missing.size) problems.push("some columns weren't filled in (" + Array.from(missing).join(", ") +
-          ") - add them to this library, see README.md, SharePoint setup");
-        const summary = "Saved to " + where + " — " + parts.join(" · ");
-        if (problems.length) showStatus("error", summary + ". But " + problems.join("; and ") + ".");
-        else showStatus("success", summary + ".");
+        await getToken();
       } catch (err) {
-        if (err.friendly) showStatus("error", err.message);
-        else if (err.status === 403) showStatus("error", "You don't have permission to save into this matter. Ask the site owner for access.");
-        else if (err.status === 404) showStatus("error", "Couldn't find the email or the matter. If the matter was renamed, pick it again.");
-        else if (!err.status) showStatus("error", "Couldn't reach Microsoft 365. Check your connection and try again.");
-        else showStatus("error", "Couldn't save: " + err.message);
-      } finally {
-        updateSaveButtonState();
+        return setupProblem("Couldn't sign you in: " + friendlyAuthError(err));
+      }
+      document.getElementById("signedInAs").textContent = "Signed in as " + userEmail;
+      if (selection.length === 1 && singleAttachments === null) loadSingleAttachments();
+      loadSiteAccess(false);
+    }
+
+    function setupProblem(message) {
+      document.getElementById("siteTree").innerHTML = '<div class="tree-msg">Not available.</div>';
+      document.getElementById("saveBtn").textContent = "Not available";
+      showStatus("error", message);
+    }
+
+    // ================= Which emails: selection (one or many) =================
+
+    function multiSelectSupported() {
+      return Office.context.requirements.isSetSupported("Mailbox", "1.13") &&
+        typeof Office.context.mailbox.getSelectedItemsAsync === "function";
+    }
+
+    function toRestId(id) {
+      try { return Office.context.mailbox.convertToRestId(id, Office.MailboxEnums.RestVersion.v2_0); }
+      catch (e) { return id; }
+    }
+
+    function fromCurrentItem() {
+      const it = Office.context.mailbox.item;
+      if (!it || !it.itemId) return [];
+      return [{ restId: toRestId(it.itemId), subject: it.subject || "(no subject)",
+                from: (it.from && it.from.displayName) || "" }];
+    }
+
+    function readSelection() {
+      return new Promise((resolve) => {
+        if (!multiSelectSupported()) { resolve(fromCurrentItem()); return; }
+        Office.context.mailbox.getSelectedItemsAsync((r) => {
+          if (r.status !== Office.AsyncResultStatus.Succeeded || !Array.isArray(r.value)) { resolve(fromCurrentItem()); return; }
+          const current = fromCurrentItem()[0];
+          resolve(r.value
+            .filter((x) => !x.itemType || String(x.itemType).toLowerCase() === "message")
+            .map((x) => {
+              const restId = toRestId(x.itemId);
+              return { restId: restId, subject: x.subject || "(no subject)",
+                       from: current && current.restId === restId ? current.from : "" };
+            }));
+        });
+      });
+    }
+
+    function refreshSelection() {
+      const token = ++selectionToken;
+      readSelection().then((items) => {
+        if (token === selectionToken) setSelection(items);
+      }).catch(() => { if (token === selectionToken) setSelection([]); });
+    }
+
+    let selectionTimer = null;
+    function onSelectionEvent() {
+      clearTimeout(selectionTimer);
+      selectionTimer = setTimeout(refreshSelection, 150);
+    }
+
+    function registerSelectionEvents() {
+      const mb = Office.context.mailbox;
+      if (!mb.addHandlerAsync) return;
+      if (multiSelectSupported() && Office.EventType.SelectedItemsChanged) {
+        mb.addHandlerAsync(Office.EventType.SelectedItemsChanged, onSelectionEvent, () => {});
+      }
+      if (Office.EventType.ItemChanged) {
+        mb.addHandlerAsync(Office.EventType.ItemChanged, onSelectionEvent, () => {}); // pinned panel, one email at a time
       }
     }
 
-    // ================= Favourites (per user, stored in their mailbox) =================
+    function setSelection(items) {
+      const seen = {};
+      selection = items.filter((x) => x.restId && !seen[x.restId] && (seen[x.restId] = true)).slice(0, MAX_BATCH);
+      singleAttachments = null;
+      singleSkippedInline = 0;
+      renderContext();
+      renderFiling();
+      if (selection.length === 1 && msalApp) loadSingleAttachments();
+    }
+
+    function renderContext() {
+      const subject = document.getElementById("emailSubject");
+      const sender = document.getElementById("emailSender");
+      const list = document.getElementById("emailList");
+      list.innerHTML = "";
+      list.hidden = true;
+      sender.textContent = "";
+      if (selection.length === 0) {
+        subject.textContent = "No email selected";
+        sender.textContent = "Select one or more emails, or drag them onto a matter below.";
+        return;
+      }
+      if (selection.length === 1) {
+        subject.textContent = selection[0].subject;
+        sender.textContent = selection[0].from ? "From " + selection[0].from : "";
+        return;
+      }
+      subject.innerHTML = '<span class="count">' + selection.length + " emails selected</span>";
+      selection.slice(0, 5).forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s.subject;
+        li.title = s.subject;
+        list.appendChild(li);
+      });
+      if (selection.length > 5) {
+        const li = document.createElement("li");
+        li.textContent = "and " + (selection.length - 5) + " more";
+        list.appendChild(li);
+      }
+      list.hidden = false;
+    }
+
+    // ================= Attachments =================
+
+    async function readAttachments(path) {
+      const all = await graphAll(path + "/attachments?$select=id,name,contentType,size,isInline");
+      const list = [];
+      let skipped = 0;
+      all.forEach((a) => {
+        const type = a["@odata.type"];
+        if (type === "#microsoft.graph.fileAttachment") {
+          if (a.isInline && /^image\//i.test(a.contentType || "")) { skipped++; return; }
+          list.push({ id: a.id, name: a.name || "attachment", kind: "file", size: a.size || 0 });
+        } else if (type === "#microsoft.graph.itemAttachment") {
+          list.push({ id: a.id, name: (a.name || "attached email").replace(/\.(eml|msg)$/i, "") + ".eml", kind: "item", size: a.size || 0 });
+        } // reference (cloud) attachments are links, not files: nothing to save
+      });
+      list.forEach((a) => { a.folder = suggestFolder(a); });
+      return { list: list, skipped: skipped };
+    }
+
+    async function loadSingleAttachments() {
+      const token = selectionToken;
+      const restId = selection[0] && selection[0].restId;
+      if (!restId) return;
+      try {
+        const r = await readAttachments("/me/messages/" + encodeURIComponent(restId));
+        if (token !== selectionToken) return;
+        singleAttachments = r.list;
+        singleSkippedInline = r.skipped;
+      } catch (err) {
+        if (token !== selectionToken) return;
+        singleAttachments = [];
+        showStatus("error", "Couldn't read this email's attachments: " + err.message);
+      }
+      renderFiling();
+    }
+
+    // ================= Site access (SharePoint decides) =================
+
+    async function loadSiteAccess(force) {
+      accessChecked = false;
+      document.getElementById("siteTree").innerHTML = '<div class="tree-msg">Checking your access...</div>';
+      renderPersonal();
+
+      const cached = force ? null : readAccessCache();
+      if (cached) {
+        applySiteAccess(cached.map((c) => Object.assign({}, SITES.find((s) => s.siteUrl === c.siteUrl), c))
+          .filter((s) => s.name), 0);
+        return;
+      }
+
+      let failed = 0;
+      const allowed = [];
+      try {
+        // 1) Which sites can this person open? (403/404 = no access, or the site doesn't exist yet)
+        const siteResults = await graphBatch(SITES.map((s) => sitePath(s.siteUrl) + "?$select=id,webUrl"));
+        const reachable = [];
+        siteResults.forEach((r, i) => {
+          if (r.status === 200 && r.body && r.body.id) reachable.push({ site: SITES[i], siteId: r.body.id });
+          else if (r.status !== 403 && r.status !== 404) failed++;
+        });
+        // 2) Find each site's library by its display name or its web address name
+        const driveResults = await graphBatch(reachable.map((x) => "/sites/" + x.siteId + "/drives?$select=id,name,webUrl"));
+        driveResults.forEach((r, i) => {
+          const x = reachable[i];
+          if (r.status !== 200) { if (r.status !== 403 && r.status !== 404) failed++; return; }
+          const want = x.site.library.trim().toLowerCase();
+          const drives = (r.body && r.body.value) || [];
+          const drive = drives.find((d) => (d.name || "").trim().toLowerCase() === want) ||
+                        drives.find((d) => lastSegment(d.webUrl) === want);
+          if (drive) allowed.push(Object.assign({}, x.site, { siteId: x.siteId, driveId: drive.id }));
+        });
+      } catch (err) {
+        document.getElementById("siteTree").innerHTML = '<div class="tree-msg">Couldn\'t check your access.</div>';
+        showStatus("error", "Couldn't check which sites you can use: " + err.message);
+        return;
+      }
+      if (failed === 0) writeAccessCache(allowed);
+      applySiteAccess(allowed, failed);
+    }
+
+    function applySiteAccess(sites, failedCount) {
+      allowedSites = sites;
+      accessChecked = true;
+      document.getElementById("search").disabled = allowedSites.length === 0;
+      if (failedCount > 0) {
+        showStatus("error", "Couldn't check " + failedCount + " site(s), so they're hidden. Try \"Refresh my site access\" under Advanced.");
+      } else if (allowedSites.length === 0) {
+        showStatus("error", "You don't have access to any of the filing sites. Ask your admin.");
+      }
+      // Open the sites this person had open last time (or the only one)
+      if (allowedSites.length === 1) expandedSites.add(allowedSites[0].siteUrl.toLowerCase());
+      allowedSites.forEach((s) => { if (expandedSites.has(s.siteUrl.toLowerCase())) loadMatters(s).catch(() => {}); });
+      loadPersonalMatters();
+      renderAll();
+    }
+
+    function refreshAccess() {
+      try { window.localStorage.removeItem(SITE_ACCESS_KEY); } catch (e) { /* ignore */ }
+      Object.keys(matterCache).forEach((k) => delete matterCache[k]);
+      Object.keys(matterPromises).forEach((k) => delete matterPromises[k]);
+      Object.keys(matterErrors).forEach((k) => delete matterErrors[k]);
+      allowedSites = [];
+      target = null;
+      hideStatus();
+      renderAll();
+      if (msalApp) loadSiteAccess(true);
+    }
+
+    function siteByUrl(url) {
+      return allowedSites.find((s) => s.siteUrl.toLowerCase() === String(url).toLowerCase()) || null;
+    }
+
+    // ================= Matters =================
+
+    // The matter folders at the top of a site's library, as SharePoint lets this person see them.
+    function loadMatters(site) {
+      if (matterCache[site.siteUrl]) return Promise.resolve(matterCache[site.siteUrl]);
+      if (matterPromises[site.siteUrl]) return matterPromises[site.siteUrl];
+      delete matterErrors[site.siteUrl];
+      const p = graphAll("/drives/" + site.driveId + "/root/children?$select=id,name,folder,webUrl&$top=999")
+        .then((items) => {
+          const list = items
+            .filter((i) => i.folder && i.name !== "Forms" && !i.name.startsWith("_"))
+            .map(toMatter)
+            .sort((a, b) => a.Name.localeCompare(b.Name, undefined, { numeric: true }));
+          matterCache[site.siteUrl] = list;
+          delete matterPromises[site.siteUrl];
+          renderAll();
+          return list;
+        })
+        .catch((err) => {
+          matterErrors[site.siteUrl] = err.message;
+          delete matterPromises[site.siteUrl];
+          renderAll();
+          throw err;
+        });
+      matterPromises[site.siteUrl] = p;
+      return p;
+    }
+
+    function matterKey(siteUrl, path) {
+      return String(siteUrl).toLowerCase() + "|" + String(path).toLowerCase();
+    }
+
+    function findMatter(siteUrl, path) {
+      const site = siteByUrl(siteUrl);
+      const list = site && matterCache[site.siteUrl];
+      if (!list) return undefined; // not loaded yet
+      return list.find((m) => String(m.Path).toLowerCase() === String(path).toLowerCase()) || null;
+    }
+
+    // ================= Destination =================
+
+    function setTarget(site, matter, folder) {
+      target = { site: site, matter: matter, folder: folder || null };
+      hideResults();
+      renderAll();
+    }
+
+    function sameTarget(site, matter, folder) {
+      return !!target && target.site.siteUrl === site.siteUrl &&
+        String(target.matter.Path).toLowerCase() === String(matter.Path).toLowerCase() &&
+        (target.folder || null) === (folder || null);
+    }
+
+    function targetLabel(t) {
+      return t.site.name + " › " + t.matter.Name + (t.folder ? " › " + t.folder : "");
+    }
+
+    function renderTarget() {
+      const box = document.getElementById("targetBox");
+      box.innerHTML = "";
+      if (!target) {
+        const empty = document.createElement("div");
+        empty.className = "target-empty";
+        empty.textContent = "Choose a matter below, or drag emails onto one.";
+        box.appendChild(empty);
+        return;
+      }
+      const row = document.createElement("div");
+      row.className = "target";
+      const where = document.createElement("span");
+      where.className = "where";
+      where.title = targetLabel(target);
+      where.innerHTML = escapeHtml(targetLabel(target)) +
+        (target.folder ? "" : ' <span class="how">· auto-sorted</span>');
+      row.appendChild(where);
+      if (personalAvailable) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star small";
+        const fav = { type: "matter", siteUrl: target.site.siteUrl, matterPath: target.matter.Path };
+        setStar(star, true, findFavourite(fav) !== -1, "this matter");
+        star.onclick = () => toggleMatterFavourite(target.site, target.matter);
+        row.appendChild(star);
+      }
+      const clear = document.createElement("button");
+      clear.type = "button";
+      clear.className = "clear";
+      clear.innerHTML = "&times;";
+      clear.title = "Clear the destination";
+      clear.setAttribute("aria-label", "Clear the destination");
+      clear.onclick = () => { target = null; hideResults(); renderAll(); };
+      row.appendChild(clear);
+      box.appendChild(row);
+    }
+
+    // ================= Where the files go =================
+
+    function renderRoutes() {
+      const area = document.getElementById("routeArea");
+      area.innerHTML = "";
+      if (!target || selection.length === 0) return;
+      if (target.folder) {
+        const rules = document.createElement("div");
+        rules.className = "rules";
+        rules.textContent = (selection.length === 1 ? "The email and its attachments" : "Each email and its attachments") +
+          " go to " + target.folder + ".";
+        area.appendChild(rules);
+        return;
+      }
+      if (selection.length > 1) {
+        const rules = document.createElement("div");
+        rules.className = "rules";
+        rules.innerHTML = "Each email → <b>" + escapeHtml(EMAIL_FOLDER) + "</b>. Attachments: Word documents and " +
+          "signed/executed PDFs → <b>Agreements</b>, everything else → <b>" + escapeHtml(DEFAULT_FOLDER) + "</b>. " +
+          "To choose per file, file emails one at a time, or drop them on a specific folder.";
+        area.appendChild(rules);
+        return;
+      }
+      const el = document.createElement("div");
+      el.className = "route-list";
+      el.appendChild(routeRow("✉", "This email (.eml)", null, EMAIL_FOLDER));
+      if (singleAttachments === null) {
+        const wait = document.createElement("div");
+        wait.className = "hint";
+        wait.textContent = "Reading attachments...";
+        el.appendChild(wait);
+      } else {
+        singleAttachments.forEach((a) => el.appendChild(routeRow(a.kind === "item" ? "✉" : "📄", a.name, a, a.folder)));
+        if (singleSkippedInline) {
+          const note = document.createElement("div");
+          note.className = "hint";
+          note.textContent = singleSkippedInline === 1 ? "1 inline image (e.g. a signature logo) skipped." :
+            singleSkippedInline + " inline images (e.g. signature logos) skipped.";
+          el.appendChild(note);
+        }
+      }
+      area.appendChild(el);
+    }
+
+    function routeRow(icon, label, att, folder) {
+      const row = document.createElement("div");
+      row.className = "route-row";
+      const name = document.createElement("span");
+      name.className = "route-name";
+      name.title = label;
+      name.textContent = icon + " " + label;
+      row.appendChild(name);
+      if (!att) {
+        const fixed = document.createElement("span");
+        fixed.className = "route-fixed";
+        fixed.textContent = "→ " + folder;
+        row.appendChild(fixed);
+        return row;
+      }
+      const sel = document.createElement("select");
+      sel.className = "route-select";
+      sel.setAttribute("aria-label", "Folder for " + label);
+      MATTER_FOLDERS.forEach((f) => {
+        const o = document.createElement("option");
+        o.value = f.folder;
+        o.textContent = f.folder;
+        sel.appendChild(o);
+      });
+      sel.value = folder;
+      sel.onchange = () => { att.folder = sel.value; };
+      row.appendChild(sel);
+      return row;
+    }
+
+    function renderSaveButton() {
+      const btn = document.getElementById("saveBtn");
+      if (!msalApp) return; // still signing in / not set up
+      let label;
+      if (busy) label = "Filing...";
+      else if (selection.length === 0) label = "Select emails to file";
+      else if (!target) label = selection.length === 1 ? "Choose a matter to continue" : "Choose a matter for " + selection.length + " emails";
+      else label = (selection.length === 1 ? "Save to " : "Save " + selection.length + " emails to ") + targetLabel(target);
+      btn.textContent = label;
+      btn.title = label;
+      btn.disabled = busy || !!pendingDrop || !target || selection.length === 0;
+    }
+
+    function renderFiling() {
+      renderTarget();
+      renderRoutes();
+      renderSaveButton();
+    }
+
+    // ================= The browser: favourites, recent, sites, search =================
+
+    function renderAll() {
+      renderFiling();
+      renderPersonal();
+      renderSiteTree();
+      renderSearch();
+      renderDropConfirm();
+    }
+
+    function caretButton(expanded, onToggle, label) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "caret";
+      b.textContent = expanded ? "▾" : "▸";
+      b.setAttribute("aria-expanded", expanded ? "true" : "false");
+      b.setAttribute("aria-label", (expanded ? "Collapse " : "Expand ") + label);
+      b.onclick = onToggle;
+      return b;
+    }
+
+    function siteRow(site, depth) {
+      const row = document.createElement("div");
+      row.className = "tree-row site";
+      row.style.setProperty("--depth", depth);
+      const key = site.siteUrl.toLowerCase();
+      const open = expandedSites.has(key);
+      row.appendChild(caretButton(open, () => toggleSite(site), site.name));
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "name";
+      name.textContent = site.name;
+      name.onclick = () => toggleSite(site);
+      row.appendChild(name);
+      if (personalAvailable) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star small";
+        setStar(star, true, findFavourite({ type: "site", siteUrl: site.siteUrl }) !== -1, site.name);
+        star.onclick = () => addOrRemoveFavourite({ type: "site", siteUrl: site.siteUrl, siteName: site.name }, site.name);
+        row.appendChild(star);
+      }
+      return row;
+    }
+
+    function toggleSite(site, forceOpen) {
+      const key = site.siteUrl.toLowerCase();
+      if (expandedSites.has(key) && !forceOpen) expandedSites.delete(key);
+      else { expandedSites.add(key); loadMatters(site).catch(() => {}); }
+      try { window.localStorage.setItem(EXPANDED_KEY, JSON.stringify(Array.from(expandedSites))); } catch (e) { /* ignore */ }
+      renderSiteTree();
+    }
+
+    // A matter row (and, when expanded, its three folders). Matter and folder rows are drop targets.
+    function matterRows(container, section, site, matter, depth, opts) {
+      opts = opts || {};
+      const mkey = matterKey(site.siteUrl, matter.Path);
+      const ekey = section + "|" + mkey;
+      const open = expandedMatters.has(ekey);
+      const row = document.createElement("div");
+      row.className = "tree-row matter" + (sameTarget(site, matter, null) ? " selected" : "");
+      row.style.setProperty("--depth", depth);
+      row.dataset.drop = "matter";
+      row.dataset.site = site.siteUrl;
+      row.dataset.path = matter.Path;
+      row.appendChild(caretButton(open, () => {
+        if (expandedMatters.has(ekey)) expandedMatters.delete(ekey); else expandedMatters.add(ekey);
+        renderAll();
+      }, matter.Name));
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "name";
+      name.title = site.name + " › " + matter.Name;
+      name.innerHTML = (opts.showSite ? '<span class="site-label">' + escapeHtml(site.name) + " › </span>" : "") + escapeHtml(matter.Name);
+      name.onclick = () => setTarget(site, matter, null);
+      row.appendChild(name);
+      if (opts.removeIndex !== undefined) {
+        row.appendChild(removeButton(opts.removeIndex, matter.Name));
+      } else if (personalAvailable) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star small";
+        setStar(star, true, findFavourite({ type: "matter", siteUrl: site.siteUrl, matterPath: matter.Path }) !== -1, matter.Name);
+        star.onclick = () => toggleMatterFavourite(site, matter);
+        row.appendChild(star);
+      }
+      container.appendChild(row);
+      if (!open) return;
+      MATTER_FOLDERS.forEach((f) => {
+        const frow = document.createElement("div");
+        frow.className = "tree-row folder" + (sameTarget(site, matter, f.folder) ? " selected" : "");
+        frow.style.setProperty("--depth", depth + 1);
+        frow.dataset.drop = "folder";
+        frow.dataset.site = site.siteUrl;
+        frow.dataset.path = matter.Path;
+        frow.dataset.folder = f.folder;
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = "▫";
+        frow.appendChild(icon);
+        const fname = document.createElement("button");
+        fname.type = "button";
+        fname.className = "name";
+        fname.textContent = f.folder;
+        fname.title = "Put everything in " + matter.Name + " › " + f.folder;
+        fname.onclick = () => setTarget(site, matter, f.folder);
+        frow.appendChild(fname);
+        container.appendChild(frow);
+      });
+    }
+
+    function message(container, text) {
+      const m = document.createElement("div");
+      m.className = "tree-msg";
+      m.textContent = text;
+      container.appendChild(m);
+    }
+
+    function renderSiteTree() {
+      const tree = document.getElementById("siteTree");
+      const scroll = tree.scrollTop;
+      tree.innerHTML = "";
+      if (!accessChecked) { message(tree, msalApp ? "Checking your access..." : "Signing you in..."); return; }
+      if (allowedSites.length === 0) { message(tree, "No filing sites available to you."); return; }
+      allowedSites.forEach((site) => {
+        tree.appendChild(siteRow(site, 0));
+        if (!expandedSites.has(site.siteUrl.toLowerCase())) return;
+        const list = matterCache[site.siteUrl];
+        if (!list) {
+          const pad = document.createElement("div");
+          pad.className = "tree-msg";
+          pad.style.paddingLeft = "28px";
+          pad.textContent = matterErrors[site.siteUrl] ? "Couldn't load matters: " + matterErrors[site.siteUrl] : "Loading matters...";
+          tree.appendChild(pad);
+          return;
+        }
+        if (list.length === 0) {
+          const pad = document.createElement("div");
+          pad.className = "tree-msg";
+          pad.style.paddingLeft = "28px";
+          pad.textContent = "No matters you can access here.";
+          tree.appendChild(pad);
+          return;
+        }
+        list.slice(0, MATTER_LIST_LIMIT).forEach((m) => matterRows(tree, "tree", site, m, 1));
+        if (list.length > MATTER_LIST_LIMIT) {
+          const more = document.createElement("div");
+          more.className = "tree-msg";
+          more.style.paddingLeft = "28px";
+          more.textContent = "Showing " + MATTER_LIST_LIMIT + " of " + list.length + " matters. Use the search box to find the others.";
+          tree.appendChild(more);
+        }
+      });
+      tree.scrollTop = scroll;
+    }
+
+    function renderSearch() {
+      const section = document.getElementById("searchSection");
+      const browse = document.getElementById("browse");
+      const tree = document.getElementById("searchTree");
+      if (!searchQuery) { section.hidden = true; browse.hidden = false; return; }
+      section.hidden = false;
+      browse.hidden = true;
+      tree.innerHTML = "";
+      const q = searchQuery.toLowerCase();
+      let loading = false;
+      const hits = [];
+      allowedSites.forEach((site) => {
+        const list = matterCache[site.siteUrl];
+        if (!list) { loading = true; loadMatters(site).catch(() => {}); return; }
+        list.forEach((m) => { if (m.Name.toLowerCase().includes(q)) hits.push({ site: site, matter: m }); });
+      });
+      hits.slice(0, MATTER_LIST_LIMIT).forEach((h) => matterRows(tree, "search", h.site, h.matter, 0, { showSite: true }));
+      if (hits.length > MATTER_LIST_LIMIT) message(tree, "Showing " + MATTER_LIST_LIMIT + " of " + hits.length + ". Keep typing to narrow it down.");
+      if (loading) message(tree, "Searching your sites...");
+      else if (hits.length === 0) message(tree, "No matter matches \"" + searchQuery + "\" in your sites.");
+    }
+
+    // ================= Favourites and recent matters (per user, stored in their mailbox) =================
 
     function roaming() {
       try { return Office.context.roamingSettings || null; } catch (e) { return null; }
@@ -1196,39 +1492,28 @@
       return null;
     }
 
-    function loadFavourites() {
+    function loadPersonalLists() {
       const rs = roaming();
-      if (!rs) { favouritesAvailable = false; renderFavourites(); renderStars(); return; }
-      const stored = rs.get(FAVOURITES_KEY);
-      favourites = Array.isArray(stored) ? stored.map(normaliseFavourite).filter(Boolean) : [];
-      renderFavourites();
-      renderStars();
+      if (!rs) { personalAvailable = false; renderPersonal(); return; }
+      const fav = rs.get(FAVOURITES_KEY);
+      favourites = Array.isArray(fav) ? fav.map(normaliseFavourite).filter(Boolean) : [];
+      const rec = rs.get(RECENT_KEY);
+      recents = Array.isArray(rec) ? rec.filter((r) => r && r.siteUrl && r.matterPath && r.matterName).slice(0, MAX_RECENT) : [];
+      renderPersonal();
     }
 
-    function saveFavourites(next, onDone) {
+    function persist(onFail) {
       const rs = roaming();
       if (!rs) return;
-      const previous = favourites;
-      favourites = next;
-      renderFavourites();
-      renderStars();
-      rs.set(FAVOURITES_KEY, next);
+      rs.set(FAVOURITES_KEY, favourites);
+      rs.set(RECENT_KEY, recents);
       rs.saveAsync((result) => {
-        if (result.status !== Office.AsyncResultStatus.Succeeded) {
-          favourites = previous;
-          renderFavourites();
-          renderStars();
-          showStatus("error", "Couldn't save your favourites. Try again.");
-          return;
-        }
-        if (onDone) onDone();
+        if (result.status !== Office.AsyncResultStatus.Succeeded && onFail) onFail();
       });
     }
 
     function favKey(f) {
-      return f.type === "site"
-        ? "site|" + f.siteUrl.toLowerCase()
-        : "matter|" + f.siteUrl.toLowerCase() + "|" + String(f.matterPath).toLowerCase();
+      return f.type === "site" ? "site|" + f.siteUrl.toLowerCase() : "matter|" + matterKey(f.siteUrl, f.matterPath);
     }
 
     function findFavourite(candidate) {
@@ -1237,156 +1522,629 @@
     }
 
     function addOrRemoveFavourite(candidate, label) {
+      const previous = favourites;
       const i = findFavourite(candidate);
       if (i !== -1) {
-        saveFavourites(favourites.filter((_, j) => j !== i), () => showStatus("success", "Removed " + label + " from favourites."));
-        return;
+        favourites = favourites.filter((_, j) => j !== i);
+      } else {
+        if (favourites.length >= MAX_FAVOURITES) {
+          showStatus("error", "You can have up to " + MAX_FAVOURITES + " favourites. Remove one (★ or ×) and try again.");
+          return;
+        }
+        favourites = favourites.concat([candidate]);
       }
-      if (favourites.length >= MAX_FAVOURITES) {
-        showStatus("error", "You can have up to " + MAX_FAVOURITES + " favourites. Remove one (the × next to it) and try again.");
-        return;
-      }
-      saveFavourites(favourites.concat([candidate]), () => showStatus("success", "Added " + label + " to favourites."));
+      renderAll();
+      persist(() => { favourites = previous; renderAll(); showStatus("error", "Couldn't save your favourites. Try again."); });
     }
 
-    function toggleSiteFavourite() {
-      if (!selectedSite) return;
-      addOrRemoveFavourite({ type: "site", siteUrl: selectedSite.siteUrl, siteName: selectedSite.name }, selectedSite.name);
-    }
-
-    function toggleMatterFavourite() {
-      if (!selectedSite || !selectedMatter) return;
-      addOrRemoveFavourite({
-        type: "matter", siteUrl: selectedSite.siteUrl, siteName: selectedSite.name,
-        matterName: selectedMatter.Name, matterPath: selectedMatter.Path
-      }, selectedMatter.Name);
+    function toggleMatterFavourite(site, matter) {
+      addOrRemoveFavourite({ type: "matter", siteUrl: site.siteUrl, siteName: site.name,
+                             matterName: matter.Name, matterPath: matter.Path }, matter.Name);
     }
 
     function removeFavourite(index) {
       const f = favourites[index];
-      if (!f) return;
-      const label = f.type === "site" ? f.siteName : f.matterName;
-      saveFavourites(favourites.filter((_, j) => j !== index), () => showStatus("success", "Removed " + label + " from favourites."));
+      if (f) addOrRemoveFavourite(f, f.type === "site" ? f.siteName : f.matterName);
     }
 
-    function siteFor(fav) {
-      return allowedSites.find((s) => s.siteUrl.toLowerCase() === fav.siteUrl.toLowerCase()) || null;
+    function removeButton(index, label) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "fav-remove";
+      remove.innerHTML = "&times;";
+      remove.title = "Remove from favourites";
+      remove.setAttribute("aria-label", "Remove " + label + " from favourites");
+      remove.onclick = () => removeFavourite(index);
+      return remove;
     }
 
-    // A matter favourite is usable only if this person can still see that matter.
-    function matterFor(fav) {
-      const site = siteFor(fav);
-      const list = site && matterCache[site.siteUrl];
-      if (!list) return undefined; // not checked yet
-      return list.find((m) => String(m.Path).toLowerCase() === String(fav.matterPath).toLowerCase()) || null;
+    function rememberRecent(t) {
+      if (!personalAvailable) return;
+      const entry = { siteUrl: t.site.siteUrl, siteName: t.site.name, matterName: t.matter.Name, matterPath: t.matter.Path };
+      const key = matterKey(entry.siteUrl, entry.matterPath);
+      recents = [entry].concat(recents.filter((r) => matterKey(r.siteUrl, r.matterPath) !== key)).slice(0, MAX_RECENT);
+      persist(null);
     }
 
-    // Load the matter lists of the sites that matter favourites point to, then mark the ones still accessible.
-    function checkMatterFavourites() {
+    // Load the matter lists of the sites that favourites and recent matters point to.
+    function loadPersonalMatters() {
       const sites = [];
-      favourites.forEach((f) => {
-        if (f.type !== "matter") return;
-        const s = siteFor(f);
+      favourites.concat(recents).forEach((f) => {
+        if (f.type === "site") return;
+        const s = siteByUrl(f.siteUrl);
         if (s && sites.indexOf(s) === -1) sites.push(s);
       });
-      sites.forEach((s) => loadMatters(s).then(renderFavourites).catch(renderFavourites));
+      sites.forEach((s) => loadMatters(s).catch(() => {}));
     }
 
-    function renderFavourites() {
-      const section = document.getElementById("favSection");
-      const list = document.getElementById("favList");
-      list.innerHTML = "";
-      if (!favouritesAvailable) { section.hidden = true; return; }
-      section.hidden = false;
-      if (favourites.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "fav-empty";
-        empty.textContent = "Click ☆ next to a site or matter to add it here (up to " + MAX_FAVOURITES + ").";
-        list.appendChild(empty);
+    // A favourite or recent matter that can't be used (no access, removed, still checking).
+    function unavailableRow(container, label, note, removeIndex) {
+      const row = document.createElement("div");
+      row.className = "tree-row";
+      row.appendChild(Object.assign(document.createElement("span"), { className: "icon" }));
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "name";
+      name.disabled = true;
+      name.innerHTML = escapeHtml(label) + (note ? ' <span class="note">' + note + "</span>" : "");
+      row.appendChild(name);
+      if (removeIndex !== undefined) row.appendChild(removeButton(removeIndex, label));
+      container.appendChild(row);
+    }
+
+    function personalMatterRows(container, section, entry, removeIndex) {
+      const site = siteByUrl(entry.siteUrl);
+      const label = (entry.siteName || "Site") + " › " + entry.matterName;
+      if (!accessChecked) return unavailableRow(container, label, "", removeIndex);
+      if (!site) {
+        const known = SITES.some((s) => s.siteUrl.toLowerCase() === entry.siteUrl.toLowerCase());
+        return unavailableRow(container, label, known ? "no access" : "site removed", removeIndex);
+      }
+      const matter = findMatter(site.siteUrl, entry.matterPath);
+      if (matter === undefined) return unavailableRow(container, label, matterErrors[site.siteUrl] ? "couldn't check" : "checking...", removeIndex);
+      if (matter === null) return unavailableRow(container, label, "no access", removeIndex);
+      matterRows(container, section, site, matter, 0, { showSite: true, removeIndex: removeIndex });
+    }
+
+    function renderPersonal() {
+      const favSection = document.getElementById("favSection");
+      const recentSection = document.getElementById("recentSection");
+      if (!personalAvailable) { favSection.hidden = true; recentSection.hidden = true; return; }
+
+      favSection.hidden = false;
+      document.getElementById("favCount").textContent = favourites.length + " of " + MAX_FAVOURITES;
+      const favTree = document.getElementById("favTree");
+      const favScroll = favTree.scrollTop;
+      favTree.innerHTML = "";
+      if (favourites.length === 0) message(favTree, "Press ☆ next to a site or matter to add it here.");
+      favourites.forEach((f, index) => {
+        if (f.type === "matter") { personalMatterRows(favTree, "fav", f, index); return; }
+        const site = siteByUrl(f.siteUrl);
+        if (!site) {
+          const known = SITES.some((s) => s.siteUrl.toLowerCase() === f.siteUrl.toLowerCase());
+          unavailableRow(favTree, (f.siteName || "Site") + " (whole site)", accessChecked ? (known ? "no access" : "site removed") : "", index);
+          return;
+        }
+        const row = document.createElement("div");
+        row.className = "tree-row";
+        row.appendChild(Object.assign(document.createElement("span"), { className: "icon", textContent: "★" }));
+        const name = document.createElement("button");
+        name.type = "button";
+        name.className = "name";
+        name.innerHTML = escapeHtml(site.name) + ' <span class="note">whole site</span>';
+        name.title = "Show " + site.name + " in Sites below";
+        name.onclick = () => {
+          toggleSite(site, true);
+          const rows = document.querySelectorAll("#siteTree .tree-row.site");
+          const i = allowedSites.indexOf(site);
+          if (rows[i] && rows[i].scrollIntoView) rows[i].scrollIntoView({ block: "start", behavior: "smooth" });
+        };
+        row.appendChild(name);
+        row.appendChild(removeButton(index, site.name));
+        favTree.appendChild(row);
+      });
+      favTree.scrollTop = favScroll;
+
+      recentSection.hidden = recents.length === 0;
+      const recentTree = document.getElementById("recentTree");
+      recentTree.innerHTML = "";
+      recents.forEach((r) => personalMatterRows(recentTree, "recent", r));
+    }
+
+    // ================= Drag and drop =================
+
+    function registerDragAndDrop() {
+      // Outlook on the web and new Outlook for Windows: Outlook passes the drag to the add-in through Office.js.
+      const mb = Office.context.mailbox;
+      if (Office.EventType && Office.EventType.DragAndDropEvent && mb.addHandlerAsync) {
+        try { mb.addHandlerAsync(Office.EventType.DragAndDropEvent, onOfficeDragEvent, () => {}); } catch (e) { /* not supported */ }
+      }
+      // Classic Outlook for Windows and Outlook for Mac: standard browser drag and drop.
+      document.addEventListener("dragenter", onHtmlDragOver);
+      document.addEventListener("dragover", onHtmlDragOver);
+      document.addEventListener("dragleave", (e) => { if (!e.relatedTarget) highlightDrop(null); });
+      document.addEventListener("drop", onHtmlDrop);
+    }
+
+    function dropRowAt(el) {
+      return el && el.closest ? el.closest("[data-drop]") : null;
+    }
+
+    let dropHighlightTimer = null;
+    function highlightDrop(row) {
+      document.querySelectorAll(".tree-row.drop-over").forEach((r) => { if (r !== row) r.classList.remove("drop-over"); });
+      if (row) row.classList.add("drop-over");
+      clearTimeout(dropHighlightTimer);
+      if (row) dropHighlightTimer = setTimeout(() => highlightDrop(null), 600);
+    }
+
+    function onOfficeDragEvent(event) {
+      const d = event && event.dragAndDropEventData;
+      if (!d) return;
+      const x = typeof d.taskPaneX === "number" ? d.taskPaneX : d.pageX;
+      const y = typeof d.taskPaneY === "number" ? d.taskPaneY : d.pageY;
+      const row = (typeof x === "number" && typeof y === "number") ? dropRowAt(document.elementFromPoint(x, y)) : null;
+      if (d.type === "dragover") { highlightDrop(row); return; }
+      if (d.type !== "drop") return;
+      highlightDrop(null);
+      const files = (d.dataTransfer && d.dataTransfer.files) || [];
+      const el = (typeof x === "number" && typeof y === "number") ? document.elementFromPoint(x, y) : null;
+      handleDrop(el, Array.from(files).map((f) => ({ name: f.name || "", type: f.type || "", content: f.fileContent })));
+    }
+
+    function onHtmlDragOver(e) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      highlightDrop(dropRowAt(e.target));
+    }
+
+    function onHtmlDrop(e) {
+      e.preventDefault();
+      highlightDrop(null);
+      const files = (e.dataTransfer && e.dataTransfer.files) ? Array.from(e.dataTransfer.files) : [];
+      if (!files.length) return;
+      handleDrop(e.target, files.map((f) => ({ name: f.name || "", type: f.type || "", content: f })));
+    }
+
+    function destinationFromRow(row) {
+      if (!row) return null;
+      const site = siteByUrl(row.dataset.site);
+      const matter = site && findMatter(site.siteUrl, row.dataset.path);
+      if (!site || !matter) return null;
+      return { site: site, matter: matter, folder: row.dataset.drop === "folder" ? row.dataset.folder : null };
+    }
+
+    let readingDrop = false;
+    async function handleDrop(el, files) {
+      if (readingDrop) return; // the same drop reported twice (Office.js and the browser)
+      if (busy) { showStatus("error", "Wait for the current filing to finish, then drop the emails again."); return; }
+      readingDrop = true;
+      try { await readDrop(el, files); } finally { readingDrop = false; }
+    }
+
+    async function readDrop(el, files) {
+      const row = dropRowAt(el);
+      const inList = !!(el && el.closest && el.closest(".tree"));
+      if (!msalApp || !accessChecked) { showStatus("error", "Still signing you in. Try again in a moment."); return; }
+      // Dropped on a matter or folder: file there. Dropped outside the lists (e.g. on the top of the panel):
+      // use the destination already chosen. Dropped on a site or a message line: ask for a matter.
+      const dest = row ? destinationFromRow(row) : (inList ? null : target);
+      if (!dest) { showStatus("error", "Drop the emails onto a matter, or onto one of its folders."); return; }
+      if (!files.length) return;
+      target = { site: dest.site, matter: dest.matter, folder: dest.folder };
+      pendingDrop = null;
+      hideResults();
+      renderAll();
+
+      const list = files.slice(0, MAX_BATCH);
+      const items = [], notFound = [], skipped = [];
+      for (let i = 0; i < list.length; i++) {
+        showStatus("pending", "Reading dropped email " + (i + 1) + " of " + list.length + "...");
+        let info = null;
+        try { info = await readDroppedEmail(list[i]); } catch (e) { info = null; }
+        if (!info || !info.messageId) { skipped.push(list[i].name || "item " + (i + 1)); continue; }
+        let found = null;
+        try { found = await findMessage(info.messageId); } catch (e) { found = null; }
+        if (!found) { notFound.push(info.subject || list[i].name); continue; }
+        if (!items.some((x) => x.restId === found.id)) {
+          items.push({ restId: found.id, subject: found.subject || info.subject || list[i].name });
+        }
+      }
+      if (files.length > MAX_BATCH) skipped.push((files.length - MAX_BATCH) + " more (over the limit of " + MAX_BATCH + ")");
+      hideStatus();
+      if (!items.length) {
+        const why = [];
+        if (notFound.length) why.push(notFound.length + " not found in your mailbox (emails from shared mailboxes aren't supported)");
+        if (skipped.length) why.push(skipped.length + " not an email");
+        showStatus("error", "Nothing to file" + (why.length ? ": " + why.join("; ") : "") + ".");
         return;
       }
-      favourites.forEach((f, index) => {
-        const site = siteFor(f);
-        const known = SITES.some((s) => s.siteUrl.toLowerCase() === f.siteUrl.toLowerCase());
-        const row = document.createElement("div");
-        row.className = "fav";
-        const go = document.createElement("button");
-        go.type = "button";
-        go.className = "fav-go";
-        const siteName = (site && site.name) || f.siteName || "Site";
-        if (f.type === "site") {
-          go.innerHTML = '<span class="fav-icon">★</span>' + escapeHtml(siteName) + ' <span class="fav-site">(whole site)</span>';
-          go.title = siteName;
-        } else {
-          go.innerHTML = '<span class="fav-icon">★</span><span class="fav-site">' + escapeHtml(siteName) +
-            ' › </span>' + escapeHtml(f.matterName);
-          go.title = siteName + " › " + f.matterName;
-        }
-        let note = "";
-        if (!accessChecked) {
-          go.disabled = true;
-        } else if (!site) {
-          go.disabled = true;
-          note = known ? "no access" : "site removed";
-        } else if (f.type === "matter" && matterFor(f) === null) {
-          go.disabled = true;
-          note = "no access";
-        } else {
-          go.onclick = () => openFavourite(f);
-        }
-        if (note) go.insertAdjacentHTML("beforeend", '<span class="fav-note">' + note + "</span>");
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "fav-remove";
-        remove.innerHTML = "&times;";
-        remove.title = "Remove from favourites";
-        remove.setAttribute("aria-label", "Remove " + (f.type === "site" ? siteName : f.matterName) + " from favourites");
-        remove.onclick = () => removeFavourite(index);
-        row.appendChild(go);
-        row.appendChild(remove);
-        list.appendChild(row);
+      pendingDrop = { items: items, target: target, notFound: notFound, skipped: skipped };
+      if (!CONFIRM_DROPS) { const p = pendingDrop; pendingDrop = null; runBatch(p.items, p.target, null, p); return; }
+      renderDropConfirm();
+    }
+
+    function renderDropConfirm() {
+      const box = document.getElementById("dropConfirm");
+      box.innerHTML = "";
+      renderSaveButton();
+      if (!pendingDrop) { box.hidden = true; return; }
+      box.hidden = false;
+      const p = pendingDrop;
+      const q = document.createElement("div");
+      q.className = "q";
+      q.textContent = "File " + (p.items.length === 1 ? "this email" : p.items.length + " emails") + " to " + targetLabel(p.target) + "?";
+      box.appendChild(q);
+      const ul = document.createElement("ul");
+      p.items.slice(0, 6).forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = it.subject;
+        li.title = it.subject;
+        ul.appendChild(li);
+      });
+      if (p.items.length > 6) ul.appendChild(Object.assign(document.createElement("li"), { textContent: "and " + (p.items.length - 6) + " more" }));
+      box.appendChild(ul);
+      if (p.notFound.length || p.skipped.length) {
+        const warn = document.createElement("div");
+        warn.className = "warn";
+        const parts = [];
+        if (p.notFound.length) parts.push(p.notFound.length + " not found in your mailbox and will be left out (emails from shared mailboxes aren't supported)");
+        if (p.skipped.length) parts.push(p.skipped.length + " dropped item(s) aren't emails and will be left out");
+        warn.textContent = parts.join(". ") + ".";
+        box.appendChild(warn);
+      }
+      const rules = document.createElement("div");
+      rules.className = "rules";
+      rules.textContent = p.target.folder ? "Emails and attachments go to " + p.target.folder + "." :
+        "Emails go to " + EMAIL_FOLDER + "; attachments are sorted into Agreements and " + DEFAULT_FOLDER + " automatically.";
+      box.appendChild(rules);
+      const buttons = document.createElement("div");
+      buttons.className = "buttons";
+      const ok = document.createElement("button");
+      ok.type = "button";
+      ok.className = "primary";
+      ok.id = "dropFileNow";
+      ok.textContent = "File now";
+      ok.onclick = () => { const d = pendingDrop; pendingDrop = null; renderDropConfirm(); runBatch(d.items, d.target, null, d); };
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "secondary";
+      cancel.textContent = "Cancel";
+      cancel.onclick = () => { pendingDrop = null; renderDropConfirm(); };
+      buttons.appendChild(ok);
+      buttons.appendChild(cancel);
+      box.appendChild(buttons);
+    }
+
+    // Reads the Message-ID (and subject) of a dropped email: .eml (MIME) or .msg (Outlook item).
+    async function readDroppedEmail(f) {
+      let blob = f.content;
+      if (!blob) return null;
+      if (typeof blob === "string") {
+        // Some clients may hand over the file as base64 text rather than binary
+        const b64 = /^[A-Za-z0-9+/=\s]+$/.test(blob.slice(0, 2000));
+        try { blob = b64 ? new Blob([Uint8Array.from(atob(blob.replace(/\s+/g, "")), (c) => c.charCodeAt(0))]) : new Blob([blob]); }
+        catch (e) { blob = new Blob([blob]); }
+      } else if (!(blob instanceof Blob)) {
+        blob = new Blob([blob]);
+      }
+      const head = new Uint8Array(await blob.slice(0, 8).arrayBuffer());
+      if (head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0) {
+        return readMsgFile(new Uint8Array(await blob.arrayBuffer()));
+      }
+      const text = latin1(new Uint8Array(await blob.slice(0, 256 * 1024).arrayBuffer()));
+      return readEmlHeaders(text);
+    }
+
+    function latin1(bytes) {
+      let s = "";
+      for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      return s;
+    }
+
+    function readEmlHeaders(text) {
+      const end = text.search(/\r?\n\r?\n/);
+      const block = (end === -1 ? text : text.slice(0, end)).replace(/\r?\n[ \t]+/g, " ");
+      const headers = {};
+      block.split(/\r?\n/).forEach((line) => {
+        const m = /^([A-Za-z0-9-]+):\s*(.*)$/.exec(line);
+        if (m && !headers[m[1].toLowerCase()]) headers[m[1].toLowerCase()] = m[2].trim();
+      });
+      if (!headers["message-id"] && !headers["from"] && !headers["subject"]) return null; // not an email
+      return { messageId: normaliseMessageId(headers["message-id"]), subject: decodeWords(headers["subject"] || "") };
+    }
+
+    function normaliseMessageId(id) {
+      const s = String(id || "").trim();
+      if (!s) return "";
+      const m = /<[^>]+>/.exec(s);
+      return m ? m[0] : "<" + s.replace(/^<|>$/g, "") + ">";
+    }
+
+    // Decodes =?utf-8?B?...?= / =?utf-8?Q?...?= words in a header, for display only.
+    function decodeWords(s) {
+      return s.replace(/=\?([^?]+)\?([BbQq])\?([^?]*)\?=\s*/g, (all, charset, enc, data) => {
+        try {
+          let bytes;
+          if (enc.toUpperCase() === "B") bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+          else bytes = Uint8Array.from(data.replace(/_/g, " ").replace(/=([0-9A-Fa-f]{2})/g, (x, h) => String.fromCharCode(parseInt(h, 16))), (c) => c.charCodeAt(0));
+          return new TextDecoder(charset).decode(bytes);
+        } catch (e) { return all; }
       });
     }
 
-    function openFavourite(f) {
-      const site = siteFor(f);
-      if (!site) return;
-      hideStatus();
-      const loading = (selectedSite && selectedSite.siteUrl === site.siteUrl && matterCache[site.siteUrl])
-        ? Promise.resolve(matterCache[site.siteUrl])
-        : setSite(site.siteUrl);
-      if (f.type === "site") {
-        loading.catch(() => {});
-        document.getElementById("matterFilter").focus();
-        return;
+    // Minimal reader for Outlook .msg files (Compound File Binary): top-level Message-ID and subject only.
+    function readMsgFile(buf) {
+      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      const secSize = 1 << dv.getUint16(30, true);
+      const miniSize = 1 << dv.getUint16(32, true);
+      const numFat = dv.getUint32(44, true);
+      const dirStart = dv.getInt32(48, true);
+      const miniCutoff = dv.getUint32(56, true);
+      const miniFatStart = dv.getInt32(60, true);
+      let difSec = dv.getInt32(68, true);
+      const numDif = dv.getUint32(72, true);
+      const off = (s) => (s + 1) * secSize;
+      const fatSecs = [];
+      for (let i = 0; i < 109 && fatSecs.length < numFat; i++) fatSecs.push(dv.getInt32(76 + i * 4, true));
+      for (let d = 0; d < numDif && difSec >= 0 && fatSecs.length < numFat; d++) {
+        const per = secSize / 4 - 1;
+        for (let i = 0; i < per && fatSecs.length < numFat; i++) fatSecs.push(dv.getInt32(off(difSec) + i * 4, true));
+        difSec = dv.getInt32(off(difSec) + per * 4, true);
       }
-      showStatus("pending", "Opening " + f.matterName + "...");
-      loading.then((matters) => {
-        const match = matters.find((x) => String(x.Path).toLowerCase() === String(f.matterPath).toLowerCase());
-        if (!match) {
-          showStatus("error", "\"" + f.matterName + "\" isn't available any more. It may have been renamed or deleted, " +
-            "or your access changed. You can remove it with the ×.");
-          renderFavourites();
-          return;
+      const fat = [];
+      fatSecs.forEach((s) => { for (let i = 0; i < secSize / 4; i++) fat.push(dv.getInt32(off(s) + i * 4, true)); });
+      const chain = (start, table) => {
+        const out = [];
+        for (let s = start, guard = 0; s >= 0 && s < table.length && guard < 1e6; s = table[s], guard++) out.push(s);
+        return out;
+      };
+      const readChain = (start) => {
+        const secs = chain(start, fat);
+        const out = new Uint8Array(secs.length * secSize);
+        secs.forEach((s, i) => out.set(buf.subarray(off(s), off(s) + secSize), i * secSize));
+        return out;
+      };
+      const dir = readChain(dirStart);
+      const ddv = new DataView(dir.buffer);
+      const entries = [];
+      for (let o = 0; o + 128 <= dir.length; o += 128) {
+        const nameLen = ddv.getUint16(o + 64, true);
+        let name = "";
+        for (let i = 0; i < Math.max(0, nameLen / 2 - 1); i++) name += String.fromCharCode(ddv.getUint16(o + i * 2, true));
+        entries.push({ name: name, left: ddv.getInt32(o + 68, true), right: ddv.getInt32(o + 72, true),
+                       child: ddv.getInt32(o + 76, true), start: ddv.getInt32(o + 116, true), size: ddv.getUint32(o + 120, true) });
+      }
+      if (!entries.length) return null;
+      const ministream = entries[0].start >= 0 ? readChain(entries[0].start) : new Uint8Array(0);
+      const minifat = [];
+      if (miniFatStart >= 0) {
+        const mf = readChain(miniFatStart);
+        const mdv = new DataView(mf.buffer);
+        for (let i = 0; i < mf.length / 4; i++) minifat.push(mdv.getInt32(i * 4, true));
+      }
+      const readStream = (e) => {
+        if (e.size < miniCutoff) {
+          const secs = chain(e.start, minifat);
+          const out = new Uint8Array(secs.length * miniSize);
+          secs.forEach((s, i) => out.set(ministream.subarray(s * miniSize, s * miniSize + miniSize), i * miniSize));
+          return out.subarray(0, e.size);
         }
-        hideStatus();
-        selectMatter(match);
-      }).catch(() => { /* already reported */ });
+        return readChain(e.start).subarray(0, e.size);
+      };
+      // Only the message's own properties (children of the root), not those of attachments or recipients
+      const top = {};
+      const seen = new Set();
+      const walk = (id) => {
+        if (id < 0 || id >= entries.length || seen.has(id)) return;
+        seen.add(id);
+        const e = entries[id];
+        walk(e.left);
+        top[e.name.toUpperCase()] = e;
+        walk(e.right);
+      };
+      walk(entries[0].child);
+      const prop = (tag) => {
+        const w = top["__SUBSTG1.0_" + tag + "001F"];
+        if (w) return new TextDecoder("utf-16le").decode(readStream(w)).replace(/\0+$/, "");
+        const a = top["__SUBSTG1.0_" + tag + "001E"];
+        if (a) return latin1(readStream(a)).replace(/\0+$/, "");
+        return "";
+      };
+      const messageId = prop("1035");
+      if (!messageId) return null;
+      return { messageId: normaliseMessageId(messageId), subject: prop("0037") };
     }
 
-    function renderStars() {
-      const siteStar = document.getElementById("siteStar");
-      setStar(siteStar, favouritesAvailable && !!selectedSite,
-        selectedSite && findFavourite({ type: "site", siteUrl: selectedSite.siteUrl }) !== -1, "this site");
-      const matterStar = document.getElementById("matterStar");
-      if (matterStar) {
-        setStar(matterStar, favouritesAvailable && !!(selectedSite && selectedMatter),
-          !!(selectedSite && selectedMatter) &&
-          findFavourite({ type: "matter", siteUrl: selectedSite.siteUrl, matterPath: selectedMatter.Path }) !== -1,
-          "this matter");
-        matterStar.hidden = !favouritesAvailable;
-      }
+    // Finds a dropped email in the user's own mailbox by its Message-ID.
+    async function findMessage(internetMessageId) {
+      const filter = "internetMessageId eq '" + internetMessageId.replace(/'/g, "''") + "'";
+      const r = await graph("GET", "/me/messages?$select=id,subject&$top=5&$filter=" + encodeURIComponent(filter));
+      return (r && r.value && r.value[0]) || null;
     }
+
+    // ================= Filing (all as the signed-in user) =================
+
+    function saveSelection() {
+      if (busy || !target || selection.length === 0) return;
+      const routes = (selection.length === 1 && !target.folder && singleAttachments) ? singleAttachments : null;
+      runBatch(selection.slice(), target, routes, null);
+    }
+
+    function explain(err) {
+      if (err && err.friendly) return err.message;
+      if (err && err.status === 403) return "You don't have permission to save into this matter. Ask the site owner for access.";
+      if (err && err.status === 404) return "Couldn't find the email or the matter. If the email was moved or the matter renamed, select it again.";
+      if (err && !err.status) return "Couldn't reach Microsoft 365. Check your connection and try again.";
+      return "Couldn't save: " + ((err && err.message) || err);
+    }
+
+    function hideResults() {
+      const r = document.getElementById("results");
+      r.innerHTML = "";
+      r.hidden = true;
+    }
+
+    function summarise(r) {
+      const parts = [];
+      const order = [r.emailFolder].concat(MATTER_FOLDERS.map((f) => f.folder).filter((f) => f !== r.emailFolder));
+      order.forEach((folder) => {
+        const n = r.counts[folder] || 0;
+        if (folder === r.emailFolder) parts.push(folder + ": email" + (n ? " + " + n + (n === 1 ? " attachment" : " attachments") : ""));
+        else if (n) parts.push(folder + ": " + n);
+      });
+      return parts.join(" · ");
+    }
+
+    function problemsOf(r) {
+      const problems = [];
+      if (r.failed.length) problems.push("couldn't save " + r.failed.join(", "));
+      if (r.missing.length) problems.push("some columns weren't filled in (" + r.missing.join(", ") +
+        ") - add them to this library, see README.md, step 2");
+      return problems;
+    }
+
+    async function runBatch(items, dest, routes, dropInfo) {
+      if (busy || !items.length) return;
+      busy = true;
+      renderSaveButton();
+      hideResults();
+      const site = dest.site, matter = dest.matter;
+      const where = targetLabel(dest);
+      const many = items.length > 1;
+      const tally = { saved: 0, duplicate: 0, failed: 0 };
+      const resultsEl = document.getElementById("results");
+      const rows = [];
+      if (many) {
+        items.forEach((it) => {
+          const li = document.createElement("li");
+          li.className = "waiting";
+          li.innerHTML = '<span class="mark">•</span><span class="text"><span class="subj"></span><span class="detail">Waiting</span></span>';
+          li.querySelector(".subj").textContent = it.subject;
+          li.querySelector(".subj").title = it.subject;
+          resultsEl.appendChild(li);
+          rows.push(li);
+        });
+        resultsEl.hidden = false;
+      }
+      const mark = (i, state, detail) => {
+        if (!rows[i]) return;
+        rows[i].className = state;
+        rows[i].querySelector(".mark").textContent = state === "saved" ? "✓" : state === "duplicate" ? "↺" : state === "failed" ? "✕" : "…";
+        rows[i].querySelector(".detail").textContent = detail;
+      };
+
+      let folderIds;
+      let single = null;
+      try {
+        showStatus("pending", "Checking the matter's folders...");
+        folderIds = await matterFolders(site, matter, []);
+        for (let i = 0; i < items.length; i++) {
+          if (many) {
+            showStatus("pending", "Filing " + (i + 1) + " of " + items.length + " to " + where + "...");
+            mark(i, "waiting", "Filing...");
+          }
+          try {
+            const r = await fileEmail(site, matter, dest.folder, folderIds, items[i].restId, many ? null : routes,
+              many ? null : (m) => showStatus("pending", m));
+            tally[r.state]++;
+            if (r.state === "duplicate") mark(i, "duplicate", "Already filed here");
+            else {
+              const problems = problemsOf(r);
+              mark(i, problems.length ? "failed" : "saved", summarise(r) + (problems.length ? ". But " + problems.join("; ") : ""));
+            }
+            single = r;
+          } catch (err) {
+            tally.failed++;
+            mark(i, "failed", explain(err));
+            single = { state: "error", error: err };
+            if (err.status === 403 && !many) break;
+          }
+        }
+      } catch (err) {
+        single = { state: "error", error: err };
+        tally.failed = items.length;
+      }
+
+      if (tally.saved + tally.duplicate > 0) { rememberRecent(dest); renderPersonal(); }
+
+      if (!many) {
+        if (single.state === "duplicate") showStatus("success", "Already filed - this email is already in " + where + ", so nothing new was added.");
+        else if (single.state === "error") showStatus("error", explain(single.error));
+        else {
+          const problems = problemsOf(single);
+          const text = "Saved to " + where + " — " + summarise(single);
+          if (problems.length) showStatus("error", text + ". But " + problems.join("; and ") + ".");
+          else showStatus("success", text + ".");
+        }
+      } else {
+        let text = "Filed " + tally.saved + " of " + items.length + " emails to " + where + ".";
+        if (tally.duplicate) text += " " + tally.duplicate + " already filed there (skipped).";
+        if (tally.failed) text += " " + tally.failed + " couldn't be filed - see below.";
+        showStatus(tally.failed ? "error" : "success", text);
+      }
+      if (dropInfo && (dropInfo.notFound.length || dropInfo.skipped.length)) {
+        const el = document.getElementById("status");
+        el.textContent += " Left out: " + dropInfo.notFound.concat(dropInfo.skipped).join(", ") + ".";
+      }
+      busy = false;
+      renderSaveButton();
+    }
+
+    // Files one email: duplicate check, the email as .eml, then each attachment. Returns what happened.
+    async function fileEmail(site, matter, fixedFolder, folderIds, restId, routes, progress) {
+      const path = "/me/messages/" + encodeURIComponent(restId);
+      if (progress) progress("Reading the email...");
+      const msg = await graph("GET", path + "?$select=subject,from,toRecipients,ccRecipients,receivedDateTime,internetMessageId");
+      if (msg.internetMessageId && await alreadyFiledInMatter(site, folderIds, matter.Id, msg.internetMessageId)) {
+        return { state: "duplicate" };
+      }
+      const atts = routes || (await readAttachments(path)).list;
+      const emailFolder = fixedFolder || EMAIL_FOLDER;
+      const plan = atts.map((a) => ({ att: a, folder: fixedFolder || a.folder || suggestFolder(a) }));
+      const needed = [emailFolder].concat(plan.map((p) => p.folder))
+        .filter((f, i, arr) => arr.indexOf(f) === i && !folderIds[f]);
+      if (needed.length) {
+        if (progress) progress("Checking the matter's folders...");
+        Object.assign(folderIds, await matterFolders(site, matter, needed));
+      }
+
+      const prefix = filePrefix(msg.receivedDateTime);
+      const fields = {
+        InternetMessageId: msg.internetMessageId || "",
+        EmailSubject: safeLine(msg.subject).slice(0, 255),
+        EmailFrom: ((msg.from && msg.from.emailAddress && msg.from.emailAddress.address) || "").slice(0, 255),
+        EmailTo: addresses(msg.toRecipients),
+        EmailCc: addresses(msg.ccRecipients)
+      };
+      const missing = new Set();
+      const counts = {};
+
+      if (progress) progress("Saving the email...");
+      const mime = await (await graph("GET", path + "/$value", null, { raw: true })).blob();
+      const emailName = prefix + " - " + (safeName(msg.subject).slice(0, 100).trim() || "(no subject)") + ".eml";
+      const emailItem = await upload(site, folderIds[emailFolder], emailName, mime);
+      (await tag(site, emailItem.id, fields)).forEach((m) => missing.add(m));
+
+      const failed = [];
+      for (let i = 0; i < plan.length; i++) {
+        const p = plan[i];
+        if (progress) progress("Saving attachment " + (i + 1) + " of " + plan.length + "...");
+        try {
+          const bytes = await (await graph("GET", path + "/attachments/" + encodeURIComponent(p.att.id) + "/$value",
+            null, { raw: true })).blob();
+          const item = await upload(site, folderIds[p.folder],
+            prefix + " - [" + (i + 1) + "] " + (safeName(p.att.name) || "attachment"), bytes);
+          (await tag(site, item.id, fields)).forEach((m) => missing.add(m));
+          counts[p.folder] = (counts[p.folder] || 0) + 1;
+        } catch (err) {
+          failed.push(p.att.name);
+        }
+      }
+      return { state: "saved", emailFolder: emailFolder, counts: counts, failed: failed, missing: Array.from(missing) };
+    }
+
+    // ================= Helpers =================
 
     function setStar(btn, enabled, on, what) {
       btn.disabled = !enabled;
@@ -1395,16 +2153,6 @@
       const label = on ? "Remove " + what + " from favourites" : "Add " + what + " to favourites";
       btn.title = label;
       btn.setAttribute("aria-label", label);
-    }
-
-    // ================= Helpers =================
-
-    function readLastSite() {
-      try { return window.localStorage.getItem(LAST_SITE_KEY); } catch (e) { return null; }
-    }
-
-    function writeLastSite(url) {
-      try { window.localStorage.setItem(LAST_SITE_KEY, url); } catch (e) { /* storage blocked */ }
     }
 
     function showStatus(kind, message) {
